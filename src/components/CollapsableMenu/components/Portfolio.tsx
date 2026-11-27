@@ -1,3 +1,4 @@
+import { TbFileText } from 'react-icons/tb';
 import {
   AboutMe,
   App,
@@ -65,6 +66,7 @@ const fileType = {
   ['react' as string]: <ReactIcon />,
   ['typescript' as string]: <Tsx />,
   ['next' as string]: <NextConfig />,
+  ['paper' as string]: <TbFileText color="#e5c07b" size={16} />,
   // ['svelte' as string]: <Svelte />,
   // ['leetcode' as string]: <Leetcode />,
 };

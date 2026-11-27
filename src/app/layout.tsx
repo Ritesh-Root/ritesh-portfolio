@@ -14,6 +14,9 @@ import { sections as canegradeAiSections } from '@/app/apps/canegrade-ai/page';
 import { sections as smartshieldAiSections } from '@/app/apps/smartshield-ai/page';
 import { sections as aiFinanceCopilotSections } from '@/app/apps/ai-finance-copilot/page';
 import { sections as selfHealRuntimeSections } from '@/app/apps/self-heal-runtime/page';
+import { sections as researchSections } from '@/app/research/page';
+import { sections as paperSections } from '@/app/research/[slug]/page';
+import { RESEARCH } from '@/lib/constants/research';
 import { SITE_CONFIG } from '@/lib/constants/siteConfig';
 
 const geistSans = localFont({
@@ -73,9 +76,29 @@ export default function RootLayout({
     '/apps/smartshield-ai': smartshieldAiSections,
     '/apps/ai-finance-copilot': aiFinanceCopilotSections,
     '/apps/self-heal-runtime': selfHealRuntimeSections,
+    '/research': researchSections,
+    ...Object.fromEntries(
+      RESEARCH.map(paper => [`/research/${paper.slug}`, paperSections])
+    ),
   };
 
   const myWork: MyWork[] = [
+    {
+      title: 'Research.md',
+      description: 'Papers and technical reports.',
+      url: '/research',
+      pathname: '/research',
+      href: '/research',
+      framework: 'paper',
+    },
+    ...RESEARCH.map(paper => ({
+      title: `${paper.slug}.pdf`,
+      description: paper.title,
+      url: `/research/${paper.slug}`,
+      pathname: `/research/${paper.slug}`,
+      href: `/research/${paper.slug}`,
+      framework: 'paper',
+    })),
     {
       title: 'CaneGrade-AI.py',
       description:
